@@ -20,8 +20,15 @@
 # production
 /build
 
+# local sqlite database (keeps data/seed.json tracked)
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/*.db-journal
+
 # misc
 .DS_Store
+Thumbs.db
 *.pem
 
 # debug
