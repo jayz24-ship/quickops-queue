@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickOps — Ops Queue
 
-## Getting Started
+A full-stack operational request triage and deterministic assignment application built with **Next.js (App Router)**, **TypeScript**, **SQLite (`better-sqlite3`)**, **Tailwind CSS**, and **Vitest**.
 
-First, run the development server:
+Coordinators can inspect live agent capacity, filter incoming operational requests by priority and assignment status, add new validated requests, and run deterministic assignments that persist across server restarts.
 
+---
+
+## Screenshots
+
+### 1. Initial Seeded State (Before Running Assignment)
+
+Overview showing 9 pending requests and 12/12 total capacity points available across Anika (`A1`), Dev (`A2`), and Mira (`A3`):
+
+![Initial Overview](./docs/01-initial-overview.png)
+
+Seeded queue sorted by priority, timestamp, and ID prior to assignment:
+
+![Initial Queue](./docs/02-initial-queue.png)
+
+### 2. After Running Assignment
+
+Overview after clicking **Run assignment** — 6 requests assigned, 3 remaining unassigned (`R105`, `R106`, `R108`) with explicit reasons, and updated live capacity (`A1: 0/4`, `A2: 0/5`, `A3: 1/3`):
+
+![Post-Assignment Overview](./docs/03-assigned-overview.jpg)
+
+Updated queue showing assigned agents and unassigned explanations (`no_matching_skill` and `no_capacity`):
+
+![Post-Assignment Queue](./docs/04-assigned-queue.png)
+
+---
+
+## Setup & Run Commands
+
+### Prerequisites
+- **Node.js 20 or 22 LTS** (recommended for prebuilt `better-sqlite3` binaries; newer non-LTS versions may require C++ native build tools such as Python and Visual Studio Build Tools / `build-essential`)
+- **npm**
+
+### Install & Start Development Server
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
